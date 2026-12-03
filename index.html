@@ -1,15 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0e11" />
   <title>Gabe Lee Golf | Director of Golf at Lounge X</title>
-  <!-- Google Fonts: Plus Jakarta Sans for display/headings, Inter for clean UI & body copy -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
   <style>
-    /* --- DESIGN TOKENS & BRAND PALETTE --- */
     :root {
       --bg-dark: #0b0e11;
       --bg-headshot: #0c0e11;
@@ -25,7 +27,6 @@
       --max-width: 1120px;
     }
 
-    /* --- RESET & BASE --- */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -68,7 +69,8 @@
       padding: 0 24px;
     }
 
-    /* --- STICKY GLASS NAVIGATION --- */
+    /* NAVIGATION */
+
     header {
       position: fixed;
       top: 0;
@@ -138,7 +140,8 @@
       color: var(--text-main);
     }
 
-    /* --- BUTTONS --- */
+    /* BUTTONS */
+
     .btn-primary {
       background: var(--accent-teal);
       color: #031919;
@@ -179,7 +182,15 @@
       color: var(--accent-teal-bright);
     }
 
-    /* --- MOBILE MENU TOGGLE & DRAWER --- */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* MOBILE MENU */
+
     .menu-toggle {
       display: none;
       align-items: center;
@@ -262,7 +273,8 @@
       font-size: 1rem;
     }
 
-    /* --- HERO SECTION --- */
+    /* HERO */
+
     .hero {
       padding: 156px 0 100px;
       background:
@@ -300,10 +312,11 @@
       margin-bottom: 34px;
     }
 
-    /* --- CREDENTIAL STRIP --- */
+    /* CREDENTIAL STRIP */
+
     .stats-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
       gap: 24px;
       padding: 38px 0;
       border-bottom: 1px solid var(--border-subtle);
@@ -330,7 +343,8 @@
       color: var(--text-main);
     }
 
-    /* --- SECTIONS --- */
+    /* SECTIONS */
+
     section {
       padding: 92px 0;
       border-bottom: 1px solid var(--border-subtle);
@@ -353,10 +367,11 @@
       font-size: 1.06rem;
     }
 
-    /* --- INSTRUCTION / TECH GRID --- */
+    /* INSTRUCTION / TECH GRID */
+
     .tech-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
       gap: 24px;
     }
 
@@ -369,6 +384,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-width: 0;
     }
 
     .card:hover {
@@ -457,7 +473,8 @@
       color: var(--text-main);
     }
 
-    /* --- ABOUT & LOUNGE X HOME BASE SPLIT --- */
+    /* ABOUT */
+
     .about-grid {
       display: grid;
       grid-template-columns: 1.18fr 0.82fr;
@@ -472,7 +489,6 @@
       margin-bottom: 24px;
     }
 
-    /* Dark-blended headshot container matching #0c0e11 / #0b0e11 */
     .about-headshot-frame {
       position: relative;
       width: 112px;
@@ -537,13 +553,15 @@
       display: block;
     }
 
-    /* Unified Lounge X Home Base Card */
+    /* LOUNGE X HOME BASE CARD */
+
     .loungex-box {
       background: linear-gradient(155deg, #132024 0%, #0f1318 100%);
       border: 1px solid var(--border-teal);
       border-radius: 16px;
       padding: 34px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+      min-width: 0;
     }
 
     .loungex-logo-header {
@@ -566,6 +584,7 @@
     .loungex-logo-header img {
       max-height: 44px;
       width: auto;
+      max-width: 100%;
       object-fit: contain;
       display: block;
     }
@@ -599,6 +618,7 @@
       border-top: 1px solid var(--border-subtle);
       font-size: 0.92rem;
       color: var(--text-muted);
+      overflow-wrap: anywhere;
     }
 
     .location-detail div {
@@ -629,10 +649,11 @@
       text-decoration: underline;
     }
 
-    /* --- RATES / PACKAGES --- */
+    /* RATES */
+
     .rates-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
       gap: 24px;
     }
 
@@ -642,6 +663,7 @@
       border-radius: 14px;
       padding: 28px;
       transition: border-color 0.2s ease, transform 0.2s ease;
+      min-width: 0;
     }
 
     .rate-card:hover {
@@ -698,7 +720,8 @@
       text-align: center;
     }
 
-    /* --- FOOTER --- */
+    /* FOOTER */
+
     footer {
       padding: 48px 0;
       border-top: 1px solid var(--border-subtle);
@@ -724,71 +747,150 @@
       color: var(--accent-teal);
     }
 
-    /* --- RESPONSIVE BREAKPOINTS --- */
+    /* RESPONSIVE */
+
     @media (max-width: 820px) {
       .about-grid {
         grid-template-columns: 1fr;
       }
+
       nav.desktop-nav {
         display: none;
       }
+
       .menu-toggle {
         display: inline-flex;
       }
+
       .brand span.x-badge {
         display: none;
       }
+
       .hero {
         padding: 136px 0 80px;
       }
+
       section {
         padding: 72px 0;
       }
     }
 
+    @media (max-width: 600px) {
+      .about-grid {
+        gap: 32px;
+      }
+
+      .loungex-box {
+        padding: 26px;
+      }
+
+      .stats-bar {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px 16px;
+      }
+
+      .stat-value {
+        font-size: 0.94rem;
+      }
+    }
+
     @media (max-width: 480px) {
+      .container {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .brand {
+        font-size: 0.9rem;
+        gap: 8px;
+      }
+
+      .brand-logo {
+        height: 32px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.15rem, 10vw, 2.8rem);
+      }
+
+      .hero p {
+        font-size: 1.02rem;
+      }
+
       .about-lead {
         flex-direction: column;
         align-items: flex-start;
         gap: 14px;
       }
+
       .about-gallery {
         grid-template-columns: 1fr;
+      }
+
+      .about-gallery img {
+        height: 220px;
+      }
+
+      .stats-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-links {
+        gap: 14px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
       }
     }
   </style>
 </head>
+
 <body id="top">
 
-  <!-- STICKY GLASS HEADER -->
+  <!-- HEADER -->
   <header>
     <div class="container nav-inner">
-      <a href="#top" class="brand">
+      <a href="#top" class="brand" aria-label="Gabe Lee Golf home">
         <img
           src="https://gabeleegolf.wordpress.com/wp-content/uploads/2021/05/cropped-png-image-124c0fa80ee8-1.png"
           alt="Gabe Lee Golf logo"
           class="brand-logo"
           onerror="this.style.display='none'"
         />
-        Gabe Lee Golf <span class="x-badge">@ Lounge X</span>
+        Gabe Lee Golf
+        <span class="x-badge">@ Lounge X</span>
       </a>
 
-      <!-- Desktop Navigation -->
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="#instruction" class="nav-link">Instruction</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#rates" class="nav-link">Rates</a>
-        <a href="https://gabeleegolf.acuityscheduling.com/schedule/423882b7" target="_blank" rel="noopener" class="btn-primary">Book Lessons</a>
+        <a href="https://gabeleegolf.acuityscheduling.com/schedule/423882b7" target="_blank" rel="noopener noreferrer" class="btn-primary">Book Lessons</a>
       </nav>
 
-      <!-- Mobile Menu Toggle (< 820px) -->
       <button
         type="button"
         class="menu-toggle"
         id="mobileMenuToggle"
         aria-expanded="false"
         aria-controls="mobileDrawer"
-        aria-label="Open section navigation menu"
+        aria-label="Open navigation menu"
       >
         <span class="menu-lines" aria-hidden="true">
           <span></span>
@@ -799,46 +901,162 @@
       </button>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile section menu">
-      <div class="mobile-nav-list">
+    <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile section menu" hidden>
+      <nav class="mobile-nav-list" aria-label="Mobile navigation">
         <a href="#instruction" class="mobile-nav-link">
           <span>Instruction</span>
-          <span class="arrow">&rarr;</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
         </a>
         <a href="#about" class="mobile-nav-link">
           <span>About</span>
-          <span class="arrow">&rarr;</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
         </a>
         <a href="#rates" class="mobile-nav-link">
           <span>Rates</span>
-          <span class="arrow">&rarr;</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
         </a>
-        <a href="https://gabeleegolf.acuityscheduling.com/schedule/423882b7" target="_blank" rel="noopener" class="btn-primary" style="text-align: center; margin-top: 8px;">
+        <a href="https://gabeleegolf.acuityscheduling.com/schedule/423882b7" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-align: center; margin-top: 8px;">
           Book Lessons
         </a>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
+  <!-- HERO -->
   <section class="hero">
     <div class="container">
       <div class="eyebrow">Partner &amp; Director of Golf &bull; Lounge X, Great Neck, NY</div>
       <h1>Inside-the-ropes golf instruction</h1>
       <p>
-        Gabe Lee is a former playing professional that competed in PGA, Web.com, and Mackenzie Tour sanctioned events, now coaching at Lounge X in Great Neck, New York.
+        Gabe Lee is a former playing professional who competed in PGA, Web.com, and Mackenzie Tour sanctioned events, now coaching at Lounge X in Great Neck, New York.
       </p>
+
       <div class="hero-actions">
-        <a href="https://gabeleegolf.acuityscheduling.com/schedule/423882b7" target="_blank" rel="noopener" class="btn-primary">Book Lessons</a>
+        <a
+          href="https://gabeleegolf.acuityscheduling.com/schedule/423882b7"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+        >Book Lessons</a>
+
         <a href="#instruction" class="btn-subtle-link">Explore Instruction &rarr;</a>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT & LOUNGE X HOME BASE SECTION -->
+  <!-- CREDENTIAL STRIP -->
+  <div class="container">
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-label">Leadership</div>
+        <div class="stat-value">Partner &amp; Director of Golf, Lounge X</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Tour Pedigree</div>
+        <div class="stat-value">PGA, Web.com &amp; Mackenzie Tour</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Radar &amp; Force Tech</div>
+        <div class="stat-value">FlightScope X3 &amp; BodiTrak</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Location</div>
+        <div class="stat-value">115 Middle Neck Rd, Great Neck</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTRUCTION -->
+  <section id="instruction">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Instruction</div>
+        <h2>Diagnostic Precision. Simple Feel.</h2>
+        <p>Every session pairs tour-tested swing mechanics with real-time launch data and ground force feedback.</p>
+      </div>
+
+      <div class="tech-grid">
+
+        <!-- FLIGHTSCOPE -->
+        <div class="card">
+          <div>
+            <div class="card-badge-box">
+              <img
+                src="https://gabeleegolf.wordpress.com/wp-content/uploads/2019/04/fs-new-3.png"
+                alt="FlightScope Tour Coach logo"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <span class="card-tag">FlightScope Tour Coach</span>
+            <h3>FlightScope X3 Launch Monitor</h3>
+            <p>Dial in yardages with every club and elevate ball speed with the X3 launch monitor in real time, measuring key stats like angle of attack, club path, face angle, and clubhead speed.</p>
+          </div>
+          <ul class="metrics-list">
+            <li>Club Path</li>
+            <li>Face Angle</li>
+            <li>Angle of Attack</li>
+            <li>Clubhead Speed</li>
+          </ul>
+        </div>
+
+        <!-- BODITRAK -->
+        <div class="card">
+          <div>
+            <div class="card-badge-box">
+              <img
+                src="https://gabeleegolf.wordpress.com/wp-content/uploads/2019/04/bt-new.png"
+                alt="BodiTrak Certified Instructor logo"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <span class="card-tag">BODITRAK Certified Instructor</span>
+            <h3>BodiTrak Force Plates</h3>
+            <p>Lab-proven analysis of force and pressure that is a data staple for the modern golfer, providing biofeedback from swing mechanics to unlock power from the ground up.</p>
+          </div>
+          <ul class="metrics-list">
+            <li>Ground Force</li>
+            <li>Pressure Mapping</li>
+            <li>Swing Biofeedback</li>
+          </ul>
+        </div>
+
+        <!-- LOUNGE X -->
+        <div class="card">
+          <div>
+            <div class="card-badge-box dark-logo-box">
+              <a
+                href="https://theloungex.com/#top"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="card-badge-link"
+                aria-label="Visit Lounge X website"
+              >
+                <img
+                  src="https://theloungex.com/images/lounge-x-logo.png"
+                  alt="Lounge X logo"
+                  onerror="this.parentElement.parentElement.style.display='none'"
+                />
+              </a>
+            </div>
+            <span class="card-tag">Indoor Performance</span>
+            <h3>Lounge X Bay Coaching</h3>
+            <p>At Lounge X, Gabe is focused on creating a premium indoor golf experience, offering state-of-the-art simulators, personalized instruction, memberships, and events designed to bring golfers together both on and off the course.</p>
+          </div>
+          <ul class="metrics-list">
+            <li>Great Neck, NY</li>
+            <li>Simulators &amp; Instruction</li>
+            <li>Memberships &amp; Events</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & LOUNGE X -->
   <section id="about">
     <div class="container about-grid">
+
       <div class="about-body">
         <div class="about-lead">
           <div class="about-headshot-frame">
@@ -856,16 +1074,17 @@
         </div>
 
         <p>
-          Gabe Lee is a former playing professional that competed in <strong>PGA, Web.com and Mackenzie Tour</strong> sanctioned events. Over his career, he has trained with some of the games top instructors, including <strong>Grant Waite</strong>, as well as LPGA and KLPGA professionals such as <strong>Misun Cho</strong> and <strong>Kelly Shon</strong>.
+          Gabe Lee is a former playing professional who competed in <strong>PGA, Web.com and Mackenzie Tour</strong> sanctioned events. Over his career, he has trained with some of the game's top instructors, including <strong>Grant Waite</strong>, as well as LPGA and KLPGA professionals such as <strong>Misun Cho</strong> and <strong>Kelly Shon</strong>.
         </p>
+
         <p>
-          Now serving as <strong>Partner &amp; Director of Golf at Lounge X</strong> in Great Neck, New York, Gabe leads all golf operations, instruction, and player development programs. His approach combines tour-level expertise, modern technology, and a community driven philosophy to help golfers of all skill levels improve year-round.
+          Now serving as <strong>Partner &amp; Director of Golf at Lounge X</strong> in Great Neck, New York, Gabe leads all golf operations, instruction, and player development programs. His approach combines tour-level expertise, modern technology, and a community-driven philosophy to help golfers of all skill levels improve year-round.
         </p>
+
         <p>
           Prior to joining Lounge X, Gabe built a strong following teaching throughout the <strong>New York, New Jersey, and Long Island</strong> area. His teaching background includes work at Alley Pond Golf Center in Douglaston and Five Iron Golf - Long Island City, where he helped hundreds of golfers develop lasting fundamentals and performance consistency.
         </p>
 
-        <!-- 2x2 Coaching & Tour Photo Gallery -->
         <div class="about-gallery">
           <img
             src="https://gabeleegolf.wordpress.com/wp-content/uploads/2017/03/img_2240-e1555878199260.jpg"
@@ -890,12 +1109,12 @@
         </div>
       </div>
 
-      <!-- Cohesive Lounge X Home Base Card -->
+      <!-- LOUNGE X LOCATION CARD -->
       <aside class="loungex-box" aria-label="Lounge X Location and Facility Details">
         <a
           href="https://theloungex.com/#top"
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
           class="loungex-logo-header"
           aria-label="Visit Lounge X Indoor Golf website"
         >
@@ -905,32 +1124,43 @@
             onerror="this.parentElement.style.display='none'"
           />
         </a>
+
         <span class="loungex-role">Partner &amp; Director of Golf &bull; Home Base</span>
         <h3>Lounge X Great Neck</h3>
         <p>
           Experience year-round indoor golf with state-of-the-art simulators, full-service restaurant and bar hospitality, memberships, and community events, conveniently accessible from the LIE, Cross Island Parkway, and Clearview Expressway.
         </p>
+
         <div class="location-detail">
           <div>
             <strong>Address:</strong>
             <a
               href="https://www.google.com/maps/search/?api=1&query=115+Middle+Neck+Rd+Great+Neck+NY+11021"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               style="color: var(--accent-teal);"
             >115 Middle Neck Rd, Great Neck, NY 11021</a>
           </div>
-          <div><strong>Phone:</strong> <a href="tel:9178855974" style="color: var(--accent-teal);">(917) 885-5974</a></div>
-          <div><strong>Parking:</strong> Paid parking lot located on Maple Drive</div>
+
+          <div>
+            <strong>Phone:</strong>
+            <a href="tel:9178855974" style="color: var(--accent-teal);">(917) 885-5974</a>
+          </div>
+
+          <div>
+            <strong>Parking:</strong> Paid parking lot located on Maple Drive
+          </div>
         </div>
-        <a href="https://theloungex.com/#top" target="_blank" rel="noopener" class="loungex-site-link">
+
+        <a href="https://theloungex.com/#top" target="_blank" rel="noopener noreferrer" class="loungex-site-link">
           Visit Lounge X Website &rarr;
         </a>
       </aside>
+
     </div>
   </section>
 
-  <!-- RATES SECTION -->
+  <!-- RATES -->
   <section id="rates" style="border-bottom: none;">
     <div class="container">
       <div class="section-header">
@@ -940,6 +1170,7 @@
       </div>
 
       <div class="rates-grid">
+
         <div class="rate-card">
           <span class="card-tag">Single Session</span>
           <h3>Half-Hour Lesson</h3>
@@ -981,10 +1212,11 @@
             <li>Greens fees not included</li>
           </ul>
         </div>
+
       </div>
 
       <div class="rates-cta-row">
-        <a href="https://gabeleegolf.acuityscheduling.com/schedule/423882b7" target="_blank" rel="noopener" class="btn-primary">Book Lessons</a>
+        <a href="https://gabeleegolf.acuityscheduling.com/schedule/423882b7" target="_blank" rel="noopener noreferrer" class="btn-primary">Book Lessons</a>
       </div>
     </div>
   </section>
@@ -997,10 +1229,11 @@
         <a
           href="https://www.google.com/maps/search/?api=1&query=115+Middle+Neck+Rd+Great+Neck+NY+11021"
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
           style="color: var(--accent-teal);"
         >115 Middle Neck Rd, Great Neck, NY 11021</a>
       </div>
+
       <div class="footer-links">
         <a href="#top">Back to Top</a>
       </div>
@@ -1015,25 +1248,54 @@
       const mobileMenuLabel = document.getElementById('mobileMenuLabel');
       const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
+      if (!menuToggle || !mobileDrawer || !mobileMenuLabel) return;
+
       function setMenuOpen(isOpen) {
-        if (!menuToggle || !mobileDrawer || !mobileMenuLabel) return;
         menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute(
+          'aria-label',
+          isOpen ? 'Close navigation menu' : 'Open navigation menu'
+        );
+
+        mobileDrawer.hidden = !isOpen;
         mobileDrawer.classList.toggle('is-open', isOpen);
         mobileMenuLabel.textContent = isOpen ? 'Close' : 'Menu';
       }
 
-      if (menuToggle) {
-        menuToggle.addEventListener('click', () => {
-          const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-          setMenuOpen(!isOpen);
-        });
-      }
-
-      mobileLinks.forEach((link) => {
-        link.addEventListener('click', () => setMenuOpen(false));
+      menuToggle.addEventListener('click', function () {
+        const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+        setMenuOpen(!isOpen);
       });
 
-      window.addEventListener('resize', () => {
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenuOpen(false);
+        });
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (
+          event.key === 'Escape' &&
+          menuToggle.getAttribute('aria-expanded') === 'true'
+        ) {
+          setMenuOpen(false);
+          menuToggle.focus();
+        }
+      });
+
+      document.addEventListener('click', function (event) {
+        const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+
+        if (
+          isOpen &&
+          !mobileDrawer.contains(event.target) &&
+          !menuToggle.contains(event.target)
+        ) {
+          setMenuOpen(false);
+        }
+      });
+
+      window.addEventListener('resize', function () {
         if (window.innerWidth > 820) {
           setMenuOpen(false);
         }
