@@ -779,22 +779,34 @@
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
       padding: 28px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
       min-width: 0;
     }
 
-    .rate-card:hover {
-      border-color: rgba(255, 255, 255, 0.16);
-      transform: translateY(-2px);
+    @media (hover: hover) and (pointer: fine) {
+      .rate-card:hover {
+        border-color: var(--accent-teal);
+        box-shadow: 0 0 0 1px var(--accent-teal), 0 14px 30px rgba(0, 188, 187, 0.12);
+        transform: translateY(-2px);
+      }
     }
 
-    .rate-card.featured {
+    .rate-card:has(:focus-visible) {
       border-color: var(--accent-teal);
       box-shadow: 0 0 0 1px var(--accent-teal), 0 14px 30px rgba(0, 188, 187, 0.12);
     }
 
-    .rate-card.featured:hover {
-      border-color: var(--accent-teal-bright);
+    @media (hover: none), (pointer: coarse) {
+      .rate-card:active {
+        border-color: var(--accent-teal);
+        box-shadow: 0 0 0 1px var(--accent-teal), 0 14px 30px rgba(0, 188, 187, 0.12);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rate-card:hover {
+        transform: none;
+      }
     }
 
     .rate-card h3 {
