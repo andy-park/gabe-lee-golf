@@ -1032,6 +1032,33 @@
       .rates-grid { grid-template-columns: 1fr; }
       .rate-card:last-child { grid-column: auto; }
     }
+  
+    #reviews { padding-block: 48px; }
+    #reviews .section-header { margin-bottom: 20px; }
+    #reviews .section-header h2 { margin-bottom: 0; }
+    .review-track { display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 28px)/3); gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:var(--accent-teal) transparent; padding:2px 2px 10px; }
+    .review-card { scroll-snap-align:start; display:flex; flex-direction:column; justify-content:space-between; gap:16px; padding:20px; background:#141920; border:1px solid #293039; border-radius:14px; min-width:0; transition:border-color .2s; }
+    .review-card p { color:var(--text-main); font-size:.96rem; margin:0; }
+    .review-card cite { font-style:normal; font-weight:600; font-size:.9rem; overflow-wrap:anywhere; }
+    .review-card small { display:block; color:var(--text-muted); font-size:.8rem; font-weight:400; }
+    @media (hover:hover) and (pointer:fine) { .review-card:hover { border-color:var(--accent-teal); } }
+    .review-controls { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:8px; }
+    .review-controls[hidden] { display:none; }
+    .review-arrow,.review-dot { background:transparent; color:var(--text-main); border:0; cursor:pointer; min-width:44px; min-height:44px; font:inherit; }
+    .review-arrow { font-size:1.4rem; }
+    .review-arrow:disabled { opacity:.35; cursor:default; }
+    .review-dots { display:flex; align-items:center; }
+    .review-dot { min-width:28px; display:grid; place-items:center; }
+    .review-dot::after { content:""; width:7px; height:7px; border-radius:50%; background:#68717c; }
+    .review-dot[aria-current="true"]::after { background:var(--accent-teal); }
+    .review-links { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:12px 24px; margin-top:12px; font-size:.9rem; }
+    .review-links a { color:var(--accent-teal); text-decoration:none; }
+    .review-links a:hover { text-decoration:underline; }
+    .review-star { color:#eab65b; }
+    .review-note { text-align:center; font-size:.75rem; color:var(--text-muted); margin-top:8px; }
+    @media(max-width:820px) { .review-track { grid-auto-columns:calc((100% - 14px)/2); } }
+    @media(max-width:600px) { #reviews { padding-block:32px; } .review-track { grid-auto-columns:100%; } .review-card { padding:18px; } }
+
   </style>
 </head>
 
@@ -1345,6 +1372,32 @@
     </div>
   </section>
 
+
+  <!-- STUDENT REVIEWS -->
+  <section id="reviews" aria-labelledby="reviews-heading">
+    <div class="container">
+      <div class="section-header"><div class="eyebrow">Student Reviews</div><h2 id="reviews-heading">Real golfers. Real progress.</h2></div>
+      <div class="review-track" id="reviewTrack" tabindex="0" role="region" aria-label="Selected student testimonials, scroll to browse">
+        <article class="review-card"><p>“I went from scoring in the 100-110 range before working with Gabe to shooting as low as 92 in less than a month.”</p><cite>Hye C.<small>Yelp · Nov 2022</small></cite></article>
+        <article class="review-card"><p>“Gabe teaches golf like a modern athlete that’s well versed in biomechanics.”</p><cite>Derek Kan<small>Google</small></cite></article>
+        <article class="review-card"><p>“Awesome teacher. His pointers helped the very first game I played.”</p><cite>Chris C.<small>Yelp · Jun 2023</small></cite></article>
+        <article class="review-card"><p>“Gabe gave me a great foundation to build on.”</p><cite>Grazeradinfinitum<small>Google</small></cite></article>
+        <article class="review-card"><p>“Just by coincident I met Gabe and after 5 lessons, my swing has improved significantly.”</p><cite>John C.<small>Yelp · Apr 2018</small></cite></article>
+        <article class="review-card"><p>“He keeps it simple and it seems he genuinely cares about my improvement.”</p><cite>Sarah L.<small>Yelp · May 2017</small></cite></article>
+      </div>
+      <div class="review-controls" id="reviewControls" hidden>
+        <button type="button" class="review-arrow" id="reviewPrev" aria-label="Previous reviews">&#8249;</button>
+        <div class="review-dots" id="reviewDots" aria-label="Review positions"></div>
+        <button type="button" class="review-arrow" id="reviewNext" aria-label="Next reviews">&#8250;</button>
+      </div>
+      <div class="review-links">
+        <a href="https://www.google.com/search?q=gabeleegolf+reviews" target="_blank" rel="noopener noreferrer"><span class="review-star" aria-hidden="true">★</span> 4.8 Google Reviews (8) &rarr;</a>
+        <a href="https://m.yelp.com/biz/gabe-lee-golf-great-neck-plaza" target="_blank" rel="noopener noreferrer">Yelp Reviews &rarr;</a>
+      </div>
+      <p class="review-note">Selected reviews from Gabe's coaching career, including previous locations. Individual results vary.</p>
+    </div>
+  </section>
+
   <!-- RATES -->
   <section id="rates" style="border-bottom: none;">
     <div class="container">
@@ -1517,6 +1570,49 @@
         window.gtag('event', 'booking_click', { link_text: link.textContent.trim(), link_url: link.href });
       }
     });
+  </script>
+
+  <script>
+    (function () {
+      const track = document.getElementById('reviewTrack');
+      const controls = document.getElementById('reviewControls');
+      const dots = document.getElementById('reviewDots');
+      const prev = document.getElementById('reviewPrev');
+      const next = document.getElementById('reviewNext');
+      const cards = Array.from(track.children);
+      let positions = [];
+      function go(i) {
+        track.scrollTo({left:positions[i],behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      }
+      function current() {
+        return positions.reduce((best,p,i)=>Math.abs(p-track.scrollLeft)<Math.abs(positions[best]-track.scrollLeft)?i:best,0);
+      }
+      function sync() {
+        const i=current();
+        prev.disabled=i===0; next.disabled=i===positions.length-1;
+        Array.from(dots.children).forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));
+      }
+      function layout() {
+        const max=Math.max(0,track.scrollWidth-track.clientWidth);
+        positions=[0];
+        cards.forEach(card=>{
+          const p=Math.min(max,card.offsetLeft-cards[0].offsetLeft);
+          if(p-positions[positions.length-1]>2) positions.push(p);
+        });
+        dots.replaceChildren();
+        positions.forEach((p,i)=>{
+          const b=document.createElement('button'); b.type='button'; b.className='review-dot';
+          b.setAttribute('aria-label','Show reviews starting at position '+(i+1));
+          b.addEventListener('click',()=>go(i)); dots.appendChild(b);
+        });
+        controls.hidden=positions.length<2; sync();
+      }
+      prev.addEventListener('click',()=>go(Math.max(0,current()-1)));
+      next.addEventListener('click',()=>go(Math.min(positions.length-1,current()+1)));
+      track.addEventListener('scroll',sync,{passive:true});
+      window.addEventListener('resize',layout);
+      layout();
+    })();
   </script>
 </body>
 </html>
