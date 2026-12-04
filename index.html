@@ -655,9 +655,10 @@
 
     .about-gallery {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
-      margin-top: 26px;
+      margin-top: -22px;
     }
 
     .about-gallery img {
@@ -883,6 +884,15 @@
         grid-template-columns: 1fr;
       }
 
+      .about-gallery {
+        grid-row: 2;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .loungex-box {
+        grid-row: 3;
+      }
+
       nav.desktop-nav {
         display: none;
       }
@@ -907,6 +917,15 @@
     @media (max-width: 600px) {
       .about-grid {
         gap: 32px;
+      }
+
+      .about-gallery {
+        grid-template-columns: 1fr;
+        margin-top: -24px;
+      }
+
+      .about-gallery img {
+        height: 220px;
       }
 
       .loungex-box {
@@ -1145,32 +1164,6 @@
           Prior to joining Lounge X, Gabe built a strong following teaching throughout the <strong>New York, New Jersey, and Long Island</strong> area. His teaching background includes work at Alley Pond Golf Center in Douglaston and Five Iron Golf - Long Island City, where he helped hundreds of golfers develop lasting fundamentals and performance consistency.
         </p>
 
-        <div class="about-gallery">
-          <img
-            src="images/golfgallery1.jpg"
-            loading="lazy" decoding="async"
-            alt="Gabe Lee Golf swing session"
-            onerror="this.style.display='none'"
-          />
-          <img
-            src="images/golfgallery2.png"
-            loading="lazy" decoding="async"
-            alt="Gabe Lee Golf on course"
-            onerror="this.style.display='none'"
-          />
-          <img
-            src="images/golfgallery3.png"
-            loading="lazy" decoding="async"
-            alt="Gabe Lee Golf tour play"
-            onerror="this.style.display='none'"
-          />
-          <img
-            src="images/golfgallery4.png"
-            loading="lazy" decoding="async"
-            alt="Gabe Lee Golf instruction"
-            onerror="this.style.display='none'"
-          />
-        </div>
       </div>
 
       <!-- LOUNGE X LOCATION CARD -->
@@ -1221,6 +1214,33 @@
           Visit Lounge X Website &rarr;
         </a>
       </aside>
+
+      <div class="about-gallery">
+        <img
+          src="images/golfgallery1.jpg"
+          loading="lazy" decoding="async"
+          alt="Gabe Lee Golf swing session"
+          onerror="this.style.display='none'"
+        />
+        <img
+          src="images/golfgallery2.png"
+          loading="lazy" decoding="async"
+          alt="Gabe Lee Golf on course"
+          onerror="this.style.display='none'"
+        />
+        <img
+          src="images/golfgallery3.png"
+          loading="lazy" decoding="async"
+          alt="Gabe Lee Golf tour play"
+          onerror="this.style.display='none'"
+        />
+        <img
+          src="images/golfgallery4.png"
+          loading="lazy" decoding="async"
+          alt="Gabe Lee Golf instruction"
+          onerror="this.style.display='none'"
+        />
+      </div>
 
     </div>
   </section>
