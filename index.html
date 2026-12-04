@@ -5,7 +5,121 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0e11" />
-  <title>Gabe Lee Golf | Director of Golf at Lounge X</title>
+  <title>Gabe Lee Golf | Private Golf Lessons in Great Neck, NY</title>
+  <meta name="description" content="Book private golf lessons with former touring professional Gabe Lee at Lounge X in Great Neck, NY. Personalized instruction, advanced swing analysis and lesson packages." />
+  <link rel="canonical" href="https://gabeleegolf.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Gabe Lee Golf" />
+  <meta property="og:title" content="Gabe Lee Golf | Private Golf Lessons in Great Neck, NY" />
+  <meta property="og:description" content="Book private golf lessons with former touring professional Gabe Lee at Lounge X in Great Neck, NY. Personalized instruction, advanced swing analysis and lesson packages." />
+  <meta property="og:url" content="https://gabeleegolf.com/" />
+  <meta property="og:image" content="https://gabeleegolf.com/images/hero.jpg" />
+  <meta property="og:image:alt" content="Gabe Lee Golf" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gabe Lee Golf | Private Golf Lessons in Great Neck, NY" />
+  <meta name="twitter:description" content="Book private golf lessons with former touring professional Gabe Lee at Lounge X in Great Neck, NY. Personalized instruction, advanced swing analysis and lesson packages." />
+  <meta name="twitter:image" content="https://gabeleegolf.com/images/hero.jpg" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://gabeleegolf.com/#business",
+      "name": "Gabe Lee Golf",
+      "url": "https://gabeleegolf.com/",
+      "image": "https://gabeleegolf.com/images/hero.jpg",
+      "logo": "https://gabeleegolf.com/images/logo.png",
+      "description": "Book private golf lessons with former touring professional Gabe Lee at Lounge X in Great Neck, NY. Personalized instruction, advanced swing analysis and lesson packages.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "115 Middle Neck Rd",
+        "addressLocality": "Great Neck",
+        "addressRegion": "NY",
+        "postalCode": "11021",
+        "addressCountry": "US"
+      },
+      "subjectOf": {
+        "@id": "https://gabeleegolf.com/#gabe"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://gabeleegolf.com/#gabe",
+      "name": "Gabe Lee",
+      "jobTitle": "Golf Instructor",
+      "url": "https://gabeleegolf.com/",
+      "image": "https://gabeleegolf.com/images/headshot.jpg"
+    },
+    {
+      "@type": "Service",
+      "name": "Private golf instruction",
+      "provider": {
+        "@id": "https://gabeleegolf.com/#business"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Great Neck, NY"
+      },
+      "offers": {
+        "@type": "OfferCatalog",
+        "name": "Golf lessons and packages",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "30-minute lesson",
+            "price": 115,
+            "priceCurrency": "USD",
+            "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7"
+          },
+          {
+            "@type": "Offer",
+            "name": "60-minute lesson",
+            "price": 225,
+            "priceCurrency": "USD",
+            "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro 5-Pack",
+            "price": 550,
+            "priceCurrency": "USD",
+            "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro 10-Pack",
+            "price": 1000,
+            "priceCurrency": "USD",
+            "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7"
+          },
+          {
+            "@type": "Offer",
+            "name": "Tour 10-Pack",
+            "price": 1850,
+            "priceCurrency": "USD",
+            "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7"
+          },
+          {
+            "@type": "Offer",
+            "name": "9-hole playing lesson",
+            "price": 900,
+            "priceCurrency": "USD",
+            "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7"
+          },
+          {
+            "@type": "Offer",
+            "name": "18-hole playing lesson",
+            "price": 1500,
+            "priceCurrency": "USD",
+            "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7"
+          }
+        ]
+      }
+    }
+  ]
+}
+  </script>
   <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
   <link rel="icon" type="image/png" href="/images/favicon.png" />
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
@@ -861,6 +975,23 @@
         animation-iteration-count: 1 !important;
       }
     }
+    /* Pricing and keyboard accessibility */
+    .rates-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .rate-card { grid-column: span 2; display: flex; flex-direction: column; }
+    .rate-card:nth-child(n+4) { grid-column: span 3; }
+    .rate-features strong { color: var(--text-main); }
+    .rate-book { margin-top: auto; justify-content: center; }
+    .rate-features { margin-bottom: 24px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-teal-bright); outline-offset: 4px; }
+    @media (max-width: 900px) {
+      .rates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rate-card, .rate-card:nth-child(n+4) { grid-column: auto; }
+      .rate-card:last-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      .rates-grid { grid-template-columns: 1fr; }
+      .rate-card:last-child { grid-column: auto; }
+    }
   </style>
 </head>
 
@@ -928,10 +1059,10 @@
   <!-- HERO -->
   <section class="hero">
     <div class="container">
-      <div class="eyebrow">Partner &amp; Director of Golf &bull; Lounge X, Great Neck, NY</div>
-      <h1>Inside-the-ropes golf instruction</h1>
+      <div class="eyebrow">Tour-tested instruction &bull; Great Neck, NY</div>
+      <h1>A better swing. A better game.</h1>
       <p>
-        Gabe Lee is a former playing professional who competed in PGA, Web.com, and Mackenzie Tour sanctioned events, now coaching at Lounge X in Great Neck, New York.
+        Train with former touring professional Gabe Lee. Personalized coaching, advanced swing diagnostics and a clear path to better golf.
       </p>
 
       <div class="hero-actions">
@@ -940,9 +1071,9 @@
           target="_blank"
           rel="noopener noreferrer"
           class="btn-primary"
-        >Book Lessons</a>
+        >Book your lesson</a>
 
-        <a href="#instruction" class="btn-subtle-link">Explore Instruction &rarr;</a>
+        <a href="#about" class="btn-subtle-link">Meet Gabe</a>
       </div>
     </div>
   </section>
@@ -986,6 +1117,7 @@
             <div class="card-badge-box">
               <img
                 src="images/flightscope.png"
+            loading="lazy" decoding="async"
                 alt="FlightScope Tour Coach logo"
                 onerror="this.style.display='none'"
               />
@@ -1008,6 +1140,7 @@
             <div class="card-badge-box">
               <img
                 src="images/boditrak.png"
+            loading="lazy" decoding="async"
                 alt="BodiTrak Certified Instructor logo"
                 onerror="this.style.display='none'"
               />
@@ -1036,6 +1169,7 @@
               >
                 <img
                   src="images/lx.png"
+            loading="lazy" decoding="async"
                   alt="Lounge X logo"
                   onerror="this.parentElement.parentElement.style.display='none'"
                 />
@@ -1065,6 +1199,7 @@
           <div class="about-headshot-frame">
             <img
               src="images/headshot.jpg"
+            loading="lazy" decoding="async"
               alt="Gabe Lee headshot"
               class="about-headshot"
               onerror="this.parentElement.style.display='none'"
@@ -1091,21 +1226,25 @@
         <div class="about-gallery">
           <img
             src="images/golfgallery1.jpg"
+            loading="lazy" decoding="async"
             alt="Gabe Lee Golf swing session"
             onerror="this.style.display='none'"
           />
           <img
             src="images/golfgallery2.png"
+            loading="lazy" decoding="async"
             alt="Gabe Lee Golf on course"
             onerror="this.style.display='none'"
           />
           <img
             src="images/golfgallery3.png"
+            loading="lazy" decoding="async"
             alt="Gabe Lee Golf tour play"
             onerror="this.style.display='none'"
           />
           <img
             src="images/golfgallery4.png"
+            loading="lazy" decoding="async"
             alt="Gabe Lee Golf instruction"
             onerror="this.style.display='none'"
           />
@@ -1123,6 +1262,7 @@
         >
           <img
             src="images/lx.png"
+            loading="lazy" decoding="async"
             alt="Lounge X Indoor Golf logo"
             onerror="this.parentElement.style.display='none'"
           />
@@ -1169,53 +1309,45 @@
       <div class="section-header">
         <div class="eyebrow">Rates</div>
         <h2>Instruction Rates</h2>
-        <p>Memberships and gift certificates available at Lounge X.</p>
+        <p>Choose the instruction that fits your game. Memberships and gift certificates available at Lounge X.</p>
       </div>
 
       <div class="rates-grid">
-
         <div class="rate-card">
-          <span class="card-tag">Single Session</span>
-          <h3>Half-Hour Lesson</h3>
+          <span class="card-tag">Quick tune-up</span>
+          <h3>30-minute lesson</h3>
           <div class="rate-price">$115 <span>/ 30 min</span></div>
-          <ul class="rate-features">
-            <li>Private lesson at Lounge X</li>
-            <li>Gift certificates available</li>
-          </ul>
+          <ul class="rate-features"><li>Focused swing adjustments</li><li>Private lesson at Lounge X</li></ul>
+          <a href="https://gabeleegolf.acuityscheduling.com/schedule/423882b7" target="_blank" rel="noopener noreferrer" class="btn-subtle-link rate-book">Book 30 min</a>
         </div>
-
-        <div class="rate-card">
-          <span class="card-tag">Single Session</span>
-          <h3>One-Hour Lesson</h3>
-          <div class="rate-price">$225 <span>/ 1 hr</span></div>
-          <ul class="rate-features">
-            <li>Private lesson at Lounge X</li>
-            <li>Gift certificates available</li>
-          </ul>
-        </div>
-
         <div class="rate-card featured">
-          <span class="card-tag">Packages</span>
-          <h3>Lesson Packs</h3>
-          <div class="rate-price">$550+</div>
-          <ul class="rate-features">
-            <li>Pro 5-Pack (Five 30-min): $550</li>
-            <li>Pro 10-Pack (Ten 30-min): $1,000</li>
-            <li>Tour 10-Pack (Ten 1-hr or Twenty 30-min): $1,850</li>
-          </ul>
+          <span class="card-tag">Recommended start</span>
+          <h3>60-minute lesson</h3>
+          <div class="rate-price">$225 <span>/ 1 hr</span></div>
+          <ul class="rate-features"><li>More time for assessment and development</li><li>Private lesson at Lounge X</li></ul>
+          <a href="https://gabeleegolf.acuityscheduling.com/schedule/423882b7" target="_blank" rel="noopener noreferrer" class="btn-primary rate-book">Book 60 min</a>
         </div>
-
         <div class="rate-card">
-          <span class="card-tag">On-Course</span>
-          <h3>Playing Lessons</h3>
-          <div class="rate-price">$900+</div>
-          <ul class="rate-features">
-            <li>9-Hole Playing Lesson (2.5 hrs): $900</li>
-            <li>18-Hole Playing Lesson (5 hrs): $1,500</li>
-            <li>Greens fees not included</li>
-          </ul>
+          <span class="card-tag">Long-term development</span>
+          <h3>Pro lesson packs</h3>
+          <div class="rate-price">$550+</div>
+          <ul class="rate-features"><li><strong>Pro 5-Pack: $550</strong><br>Five 30-min lessons · Save $25</li><li><strong>Pro 10-Pack: $1,000</strong><br>Ten 30-min lessons · Save $150</li></ul>
+          <a href="https://gabeleegolf.acuityscheduling.com/schedule/423882b7" target="_blank" rel="noopener noreferrer" class="btn-subtle-link rate-book">Explore Pro packs</a>
         </div>
-
+        <div class="rate-card">
+          <span class="card-tag">Flexible training</span>
+          <h3>Tour 10-Pack</h3>
+          <div class="rate-price">$1,850</div>
+          <ul class="rate-features"><li>Ten 60-min or twenty 30-min lessons</li><li>Save $400–$450 vs. individual lessons</li></ul>
+          <a href="https://gabeleegolf.acuityscheduling.com/schedule/423882b7" target="_blank" rel="noopener noreferrer" class="btn-subtle-link rate-book">Explore Tour pack</a>
+        </div>
+        <div class="rate-card">
+          <span class="card-tag">Real-course performance</span>
+          <h3>Playing lessons</h3>
+          <div class="rate-price">$900+</div>
+          <ul class="rate-features"><li>9-hole (2.5 hrs): $900</li><li>18-hole (5 hrs): $1,500</li><li>Greens fees not included</li></ul>
+          <a href="https://gabeleegolf.acuityscheduling.com/schedule/423882b7" target="_blank" rel="noopener noreferrer" class="btn-subtle-link rate-book">Explore playing lessons</a>
+        </div>
       </div>
 
       <div class="rates-cta-row">
@@ -1306,5 +1438,13 @@
     })();
   </script>
 
+  <script>
+    document.addEventListener('click', function (event) {
+      const link = event.target.closest('a[href^="https://gabeleegolf.acuityscheduling.com/schedule/423882b7"]');
+      if (link && typeof window.gtag === 'function') {
+        window.gtag('event', 'booking_click', { link_text: link.textContent.trim(), link_url: link.href });
+      }
+    });
+  </script>
 </body>
 </html>
