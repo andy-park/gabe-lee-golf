@@ -1052,10 +1052,10 @@
     .review-dot::after { content:""; width:7px; height:7px; border-radius:50%; background:#68717c; }
     .review-dot[aria-current="true"]::after { background:var(--accent-teal); }
     .review-links { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:12px 24px; margin-top:12px; font-size:.9rem; }
-    .review-links a { color:var(--accent-teal); text-decoration:none; }
+    .review-links a { display:inline-flex; align-items:center; gap:5px; color:var(--accent-teal); text-decoration:none; }
     .review-links a:hover { text-decoration:underline; }
-    .review-star { color:#FBBC04; }
-    .review-star-yelp { color:#FF4444; }
+    .review-star { color:#00BCBB; flex-shrink:0; }
+    .review-rating { color:var(--text-main); font-weight:600; }
     .review-note { text-align:center; font-size:.75rem; color:var(--text-muted); margin-top:8px; }
     @media(max-width:820px) { .review-track { grid-auto-columns:calc((100% - 14px)/2); } }
     @media(max-width:600px) { #reviews { padding-block:32px; } .review-track { grid-auto-columns:100%; } .review-card { padding:18px; } }
@@ -1392,8 +1392,8 @@
         <button type="button" class="review-arrow" id="reviewNext" aria-label="Next reviews">&#8250;</button>
       </div>
       <div class="review-links">
-        <a href="https://www.google.com/search?q=gabeleegolf+reviews" target="_blank" rel="noopener noreferrer"><span class="review-star" aria-hidden="true">★</span> 4.8 Google Reviews &rarr;</a>
-        <a href="https://m.yelp.com/biz/gabe-lee-golf-great-neck-plaza" target="_blank" rel="noopener noreferrer"><span class="review-star review-star-yelp" aria-hidden="true">★</span> 5.0 Yelp Reviews &rarr;</a>
+        <a href="https://www.google.com/search?q=gabeleegolf+reviews" target="_blank" rel="noopener noreferrer"><svg class="review-star" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.3.9-4.55 4.44 1.07 6.27L12 17.35l-5.62 2.96 1.07-6.27L2.9 9.6l6.3-.9L12 3Z"/></svg><span class="review-rating">4.8</span><span>Google Reviews &rarr;</span></a>
+        <a href="https://m.yelp.com/biz/gabe-lee-golf-great-neck-plaza" target="_blank" rel="noopener noreferrer"><svg class="review-star" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.3.9-4.55 4.44 1.07 6.27L12 17.35l-5.62 2.96 1.07-6.27L2.9 9.6l6.3-.9L12 3Z"/></svg><span class="review-rating">5.0</span><span>Yelp Reviews &rarr;</span></a>
       </div>
       <p class="review-note">Selected reviews from Gabe's coaching career, including previous locations. Individual results vary.</p>
     </div>
