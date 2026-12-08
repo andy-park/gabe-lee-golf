@@ -881,9 +881,6 @@
     .social-link svg { flex-shrink: 0; }
     .about-social { color: var(--accent-teal); font-weight: 600; }
     .about-social:hover { text-decoration: underline; }
-    .about-social-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; }
-    .about-social-actions .share-site { color:var(--accent-teal); font-weight:600; min-height:44px; }
-    .about-social-actions .share-site:hover { text-decoration:underline; }
     .footer-links { align-items: center; }
     .share-site { border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; }
     .share-site:hover { color: var(--accent-teal); }
@@ -1203,8 +1200,7 @@
         <p>
           Prior to joining Lounge X, Gabe built a strong following teaching throughout the New York, New Jersey, and Long Island area. His teaching background includes work at Alley Pond Golf Center in Douglaston and Five Iron Golf - Long Island City, where he helped <strong>hundreds of golfers</strong> develop <strong>lasting fundamentals and performance consistency</strong>.
         </p>
-        <div class="about-social-actions"><a class="about-social social-link" href="https://www.instagram.com/gabeleegolf/" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg> @gabeleegolf <span aria-hidden="true">&rarr;</span></a>
-        <button type="button" class="social-link share-site" id="shareSiteAbout"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg> <span id="shareSiteAboutLabel">Share</span></button></div>
+        <a class="about-social social-link" href="https://www.instagram.com/gabeleegolf/" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg> Follow Gabe <span aria-hidden="true">&rarr;</span></a>
 
       </div>
 
@@ -1339,6 +1335,36 @@
         </div>
 
 
+        <!-- LOUNGE X -->
+        <div class="card">
+          <div>
+            <div class="card-badge-box dark-logo-box">
+              <a
+                href="https://theloungex.com/#top"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="card-badge-link"
+                aria-label="Visit Lounge X website"
+              >
+                <img
+                  src="images/lx.png"
+            loading="lazy" decoding="async"
+                  alt="Lounge X logo"
+                  onerror="this.parentElement.parentElement.style.display='none'"
+                />
+              </a>
+            </div>
+            <span class="card-tag">Indoor Performance</span>
+            <h3>Lounge X Bay Coaching</h3>
+            <p>At Lounge X, Gabe is focused on creating a premium indoor golf experience, offering state-of-the-art simulators, personalized instruction, memberships, and events designed to bring golfers together both on and off the course.</p>
+          </div>
+          <ul class="metrics-list">
+            <li>Great Neck, NY</li>
+            <li>Simulators &amp; Instruction</li>
+            <li>Memberships &amp; Events</li>
+          </ul>
+        </div>
+
       </div>
     </div>
   </section>
@@ -1451,8 +1477,8 @@
 
   <script>
     (function () {
-      const buttons = [document.getElementById('shareSite'), document.getElementById('shareSiteAbout')];
-      const labels = [document.getElementById('shareSiteLabel'), document.getElementById('shareSiteAboutLabel')];
+      const buttons = [document.getElementById('shareSite')];
+      const labels = [document.getElementById('shareSiteLabel')];
       const status = document.getElementById('shareStatus');
       const url = 'https://gabeleegolf.com/';
       let resetTimer;
