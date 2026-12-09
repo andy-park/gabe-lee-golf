@@ -39,8 +39,12 @@
         "postalCode": "11021",
         "addressCountry": "US"
       },
-      "subjectOf": {
-        "@id": "https://gabeleegolf.com/#gabe"
+      "sameAs": [
+        "https://www.instagram.com/gabeleegolf/"
+      ],
+      "email": "gabe@gabeleegolf.com",
+      "hasOfferCatalog": {
+        "@id": "https://gabeleegolf.com/#lessons"
       }
     },
     {
@@ -49,7 +53,13 @@
       "name": "Gabe Lee",
       "jobTitle": "Golf Instructor",
       "url": "https://gabeleegolf.com/",
-      "image": "https://gabeleegolf.com/images/headshot.jpg"
+      "image": "https://gabeleegolf.com/images/headshot.jpg",
+      "knowsAbout": [
+        "Golf instruction",
+        "Golf swing mechanics",
+        "Golf biomechanics",
+        "Golf swing analysis"
+      ]
     },
     {
       "@type": "Service",
@@ -61,61 +71,132 @@
         "@type": "Place",
         "name": "Great Neck, NY"
       },
-      "offers": {
-        "@type": "OfferCatalog",
-        "name": "Golf lessons and packages",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "name": "30-minute lesson",
-            "price": 115,
-            "priceCurrency": "USD",
-            "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7"
-          },
-          {
-            "@type": "Offer",
-            "name": "60-minute lesson",
-            "price": 225,
-            "priceCurrency": "USD",
-            "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro 5-Pack",
-            "price": 550,
-            "priceCurrency": "USD",
-            "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro 10-Pack",
-            "price": 1000,
-            "priceCurrency": "USD",
-            "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7"
-          },
-          {
-            "@type": "Offer",
-            "name": "Tour 10-Pack",
-            "price": 1850,
-            "priceCurrency": "USD",
-            "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7"
-          },
-          {
-            "@type": "Offer",
-            "name": "9-hole playing lesson",
-            "price": 900,
-            "priceCurrency": "USD",
-            "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7"
-          },
-          {
-            "@type": "Offer",
-            "name": "18-hole playing lesson",
-            "price": 1500,
-            "priceCurrency": "USD",
-            "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7"
-          }
-        ]
+      "@id": "https://gabeleegolf.com/#instruction",
+      "hasOfferCatalog": {
+        "@id": "https://gabeleegolf.com/#lessons"
       }
+    },
+    {
+      "@type": "OfferCatalog",
+      "name": "Golf lessons and packages",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "name": "30-minute lesson",
+          "price": 115,
+          "priceCurrency": "USD",
+          "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "30-minute lesson",
+            "provider": {
+              "@id": "https://gabeleegolf.com/#business"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "60-minute lesson",
+          "price": 225,
+          "priceCurrency": "USD",
+          "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "60-minute lesson",
+            "provider": {
+              "@id": "https://gabeleegolf.com/#business"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro 5-Pack",
+          "price": 550,
+          "priceCurrency": "USD",
+          "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Pro 5-Pack",
+            "provider": {
+              "@id": "https://gabeleegolf.com/#business"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro 10-Pack",
+          "price": 1000,
+          "priceCurrency": "USD",
+          "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Pro 10-Pack",
+            "provider": {
+              "@id": "https://gabeleegolf.com/#business"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Tour 10-Pack",
+          "price": 1850,
+          "priceCurrency": "USD",
+          "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Tour 10-Pack",
+            "provider": {
+              "@id": "https://gabeleegolf.com/#business"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "9-hole playing lesson",
+          "price": 900,
+          "priceCurrency": "USD",
+          "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "9-hole playing lesson",
+            "provider": {
+              "@id": "https://gabeleegolf.com/#business"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "18-hole playing lesson",
+          "price": 1500,
+          "priceCurrency": "USD",
+          "url": "https://gabeleegolf.acuityscheduling.com/schedule/423882b7",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "18-hole playing lesson",
+            "provider": {
+              "@id": "https://gabeleegolf.com/#business"
+            }
+          }
+        }
+      ],
+      "@id": "https://gabeleegolf.com/#lessons"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://gabeleegolf.com/#webpage",
+      "url": "https://gabeleegolf.com/",
+      "name": "Gabe Lee Golf | Private Golf Lessons in Great Neck, NY",
+      "mainEntity": {
+        "@id": "https://gabeleegolf.com/#business"
+      },
+      "about": [
+        {
+          "@id": "https://gabeleegolf.com/#gabe"
+        },
+        {
+          "@id": "https://gabeleegolf.com/#instruction"
+        }
+      ]
     }
   ]
 }
