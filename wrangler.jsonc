@@ -1,0 +1,9 @@
+{
+  "name": "gabe-lee-golf",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./_site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
